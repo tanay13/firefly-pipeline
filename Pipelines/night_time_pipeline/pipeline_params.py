@@ -30,6 +30,8 @@ DIR_STAGE14_OUT = ROOT / 'stage14 detection summaries'
 
 # Global knobs / flags
 MAX_FRAMES = None
+START_FRAME = None   # first frame to process, numbered as in the video
+END_FRAME = None     # last frame to process
 BBOX_THICKNESS = VIDEO_RENDER_BBOX_THICKNESS_PX
 RENDER_ENFORCE_SOURCE_VIDEO_RESOLUTION = ENFORCE_SOURCE_VIDEO_RESOLUTION
 DRAW_BACKGROUND_BOXES = True
@@ -44,8 +46,9 @@ RUN_STAGE6 = True
 RUN_STAGE7 = True
 RUN_STAGE8 = True
 RUN_STAGE8_5 = True
-RUN_STAGE8_6 = True
+RUN_STAGE8_6 = False
 RUN_STAGE8_7 = True
+RUN_STAGE8_8 = True
 RUN_STAGE8_9 = True
 RUN_STAGE8_5_AFTER_8_7 = True
 RUN_STAGE9 = True
@@ -54,6 +57,9 @@ RUN_STAGE11 = True
 RUN_STAGE12 = True
 RUN_STAGE14 = True
 RUN_PRE_RUN_CLEANUP = True
+PIPELINE_PHASE = 'all'   # 'detect' = Stage 1 only, 'post' = everything after Stage 1 (the gateway queues use these)
+SINGLE_DECODE_PASS = True   # stages 2 to 8.7 share one pass over the video (needs RUN_STAGE8_6 = False)
+SINGLE_PASS_CHUNK_FRAMES = 16
 
 # Stage-1 variant selection
 STAGE1_VARIANT = 'cucim'
@@ -115,6 +121,7 @@ DOG_SIGMA2 = 1.6
 
 # Stage 2 — centroid recenter threshold
 BRIGHT_MAX_THRESHOLD = 50
+SEED_CONTRAST_THRESHOLD = 30.0   # None disables the local-contrast gate
 
 # Stage 3 — area filter
 AREA_THRESHOLD_PX = 6
@@ -160,6 +167,17 @@ STAGE8_7_INTENSITY_THR = 70
 STAGE8_7_DEDUPE_PX = 10.0
 STAGE8_7_MIN_SQUARE_AREA_PX = 75
 STAGE8_7_GAUSSIAN_SIGMA = STAGE8_GAUSSIAN_SIGMA
+
+# Stage 8.8 — streak grow + shape filter
+STAGE8_8_GROW_CONTRAST_THRESHOLD = 10.0
+STAGE8_8_LINK_RADIUS_PX = 12.0
+STAGE8_8_GROW_FRAMES = 15
+STAGE8_8_MAX_FRAME_GAP = 2
+STAGE8_8_MIN_WIDTH_FRAMES = 2
+STAGE8_8_MIN_FLICKER_FRAMES = 3
+STAGE8_8_MAX_BASE_FRAC = 0.35
+STAGE8_8_MAX_STREAK_SECONDS = 3.0
+STAGE8_8_DEDUPE_PX = 4.0
 
 # Stage 8.9 — GT recenter
 STAGE8_9_CROP_W = 10
